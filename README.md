@@ -60,3 +60,7 @@ The code is organised in layers:
 - `src/interface`: React interface
 
 Code, comments and commit messages are in French. The conventions are in [CLAUDE.md](CLAUDE.md).
+
+## License
+
+[MIT](LICENSE)

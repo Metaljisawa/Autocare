@@ -3,6 +3,7 @@
   "productName": "AutoCare",
   "version": "1.1.0",
   "description": "Carnet d'entretien automobile, hors ligne, pour Windows 11",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "main": "dist/principal/main.js",
