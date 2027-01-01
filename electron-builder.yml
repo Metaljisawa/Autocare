@@ -1,0 +1,20 @@
+appId: fr.autocare.bureau
+productName: AutoCare
+directories:
+  output: installateur
+  buildResources: ressources
+files:
+  - dist/**
+  - package.json
+  # Tout le code est déjà regroupé dans dist/.
+  - '!node_modules/**'
+electronLanguages: [fr]
+win:
+  target: nsis
+  icon: ressources/icone.ico
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  deleteAppDataOnUninstall: false
+  artifactName: AutoCare-${version}-installateur.${ext}

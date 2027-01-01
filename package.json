@@ -1,0 +1,34 @@
+{
+  "name": "autocare",
+  "productName": "AutoCare",
+  "version": "1.1.0",
+  "description": "Carnet d'entretien automobile, hors ligne, pour Windows 11",
+  "private": true,
+  "type": "module",
+  "main": "dist/principal/main.js",
+  "scripts": {
+    "construire": "node scripts/construire.mjs",
+    "demarrer": "npm run construire && electron .",
+    "types": "tsc --noEmit",
+    "test": "node --test \"tests/*.test.ts\"",
+    "test:demarrage": "node --test \"tests/demarrage/*.test.ts\"",
+    "installateur": "npm run construire && electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.96.0",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

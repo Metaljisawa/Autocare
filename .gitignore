@@ -1,0 +1,10 @@
+node_modules/
+dist/
+installateur/
+captures/
+
+# Données personnelles : jamais dans le dépôt
+*.db
+*.db-journal
+*.xlsx
+*.xls

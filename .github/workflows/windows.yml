@@ -1,0 +1,57 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  installateur:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run types
+      - run: npm test
+      - run: npm run installateur
+      - name: Installer, puis démarrer l'application installée
+        shell: pwsh
+        run: |
+          $installateur = Get-Item installateur/AutoCare-*-installateur.exe
+          $p = Start-Process $installateur -ArgumentList '/S' -PassThru
+          if (-not $p.WaitForExit(180000)) { throw 'Installation trop longue' }
+          if ($p.ExitCode -ne 0) { throw "Installation : code $($p.ExitCode)" }
+          $env:AUTOCARE_EXE = "$env:LOCALAPPDATA\Programs\AutoCare\AutoCare.exe"
+          if (-not (Test-Path $env:AUTOCARE_EXE)) {
+            Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Depth 1 | Out-String | Write-Host
+            throw 'AutoCare.exe introuvable après installation'
+          }
+          npm run test:demarrage
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: autocare-windows
+          path: |
+            installateur/*.exe
+            captures/*.png
+      # Une nouvelle version dans package.json suffit à publier son installateur.
+      - name: Publier l'installateur
+        if: github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = 'v' + (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $publiees = gh release list --json tagName --jq '.[].tagName'
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if ($publiees -contains $version) { Write-Host "$version est déjà publiée."; exit 0 }
+          gh release create $version (Get-Item installateur/AutoCare-*-installateur.exe) --target $env:GITHUB_SHA --title "AutoCare $version" --notes "Installateur Windows"
